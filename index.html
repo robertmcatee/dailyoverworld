@@ -252,7 +252,7 @@ function renderGrid(){
     grid.appendChild(d);
   });
   if(!n) grid.innerHTML='<div class="empty"><strong>Nothing in Daily Overworld matches that.</strong><br><span style="color:var(--muted)">Try a shorter word — “sculk”, “iron”, “mud”.</span></div>';
-  document.getElementById('gridCount').textContent="Showing "+n+" of "+ENTRIES.length+" entries — the pool the daily generator draws from. No repeats until it cycles.";
+  document.getElementById('gridCount').textContent="Showing "+n+" of "+ENTRIES.length+" entries — one becomes the daily card in turn, and none repeats until the whole set has had its day.";
 }
 document.getElementById('search').addEventListener('input',renderGrid);
 document.getElementById('filters').addEventListener('click',function(ev){
