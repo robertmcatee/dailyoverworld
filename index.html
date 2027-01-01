@@ -55,7 +55,7 @@
         <a class="btn secondary" href="https://x.com/DailyOverworld" target="_blank" rel="noopener">𝕏 Follow @DailyOverworld ↗</a>
       </div>
       <div class="hero-meta">
-        <span class="chip green">● Live — a card every day</span><span class="chip">Java + Bedrock (Switch)</span><span class="chip">60 compendium entries</span><span class="chip">No login</span>
+        <span class="chip green">● Live — a card every day</span><span class="chip">Java + Bedrock (Switch)</span><span class="chip">61 compendium entries</span><span class="chip">No login</span>
       </div>
     </div>
     <figure class="hero-img" style="margin:0">
@@ -144,7 +144,12 @@
   <div class="grid" id="grid"></div>
   <p style="color:var(--muted);font-size:13.5px;margin-top:12px" id="gridCount"></p>
 
-    <footer>
+    <section id="archive" style="max-width:1100px;margin:0 auto;padding:10px 20px 30px">
+<h2 style="margin:0 0 6px">Past cards</h2>
+<p style="color:var(--muted);margin:0 0 14px">Every daily card, by its date. The same card ran on X that day.</p>
+<div id="archiveList"></div>
+</section>
+<footer>
     <span><strong style="color:var(--ink)">Daily Overworld</strong> — a daily Minecraft almanac. Every card checked for Java 1.21 and Bedrock on the Switch; where the editions differ, the card says so in plain words, and seed coordinates are always labelled by edition — Java coordinates are never passed off as Bedrock ones.</span>
     <span>Follow the daily card on X — <a href="https://x.com/DailyOverworld" target="_blank" rel="noopener"><strong>@DailyOverworld</strong></a></span>
     
@@ -214,49 +219,56 @@ var ENTRIES=[
  {id:"shield", type:"gear", typeLabel:"Gear", emoji:"🛡️", color:"#6b5136", name:"Shield", hp:null, hearts:null, danger:"Gear", where:"Crafted: 6 planks + 1 iron ingot", drops:"Blocks all frontal damage — creepers, skeletons, the lot", blurb:"Six planks and an ingot, and the night gets quieter. A raised shield turns a point-blank creeper into a story instead of a crater.", tip:"Axes break the guard — a vindicator's axe disables the shield for five seconds. Against axes, distance is the shield.", bed:"Two real differences on the Switch: Bedrock raises the shield when you crouch, and Bedrock shields cannot take a banner pattern — Java's heraldic shields are Java-only."},
  {id:"elytra", type:"gear", typeLabel:"Gear", emoji:"🪽", color:"#5a5a7a", name:"Elytra", hp:null, hearts:null, danger:"Gear", where:"The End City ship — in an item frame, guarded by a Shulker", drops:"Flight: glide anywhere, rocket to climb", blurb:"Wings, hanging in a frame in a ship floating over the End. The whole game changes the moment you step off a height wearing them.", tip:"Firework rockets are the engine — plain rockets, no firework star (the star makes them explode *on you*). Repair with phantom membranes, or Mending and never think again.", bed:"Same wings on Bedrock, same ship, same Shulker guard. Rocket flight and Mending behave identically on the Switch — the sky opens the same way."},
  {id:"turtle-shell", type:"gear", typeLabel:"Gear", emoji:"🐢", color:"#4a7a4f", name:"Turtle Shell", hp:null, hearts:null, danger:"Gear", where:"Crafted: 5 scutes, from baby turtles grown up", drops:"Helmet: 2 armor · +10 seconds of water breathing", blurb:"A helmet with a held breath inside it. Ten extra seconds underwater every time you surface — the monument raider's and conduit builder's friend.", tip:"Guard the eggs. Zombies, skeletons and even foxes stomp turtle eggs; fence the beach, light it, and wait out the night hatch.", bed:"Same on Bedrock — same scutes, same ten seconds. Baby turtles on the Switch grow up and shed their scute exactly as Java's do."},
- {id:"mushroom",img:"art/mushroom.jpg", type:"biome", typeLabel:"Biome", emoji:"🍄", color:"#8a7a8a", name:"Mushroom Fields", hp:null, hearts:null, danger:"None — no hostile mobs spawn", where:"Islands and rare coastal patches, ringed by ocean", drops:"Mycelium · giant mushrooms · mooshrooms and their stew", blurb:"The safest ground in the game. Nothing hostile can spawn on mycelium — not at night, not ever — so the mushroom island is a sanctuary with red cows in it.", tip:"A base here needs no walls and no lighting grid. Bring your own wood and crops: the island grows mushrooms and little else.", bed:"Same sanctuary on Bedrock — no hostile spawns on the Switch either. Mooshrooms, mycelium and giant mushrooms behave identically in both editions."}
+ {id:"mushroom",img:"art/mushroom.jpg", type:"biome", typeLabel:"Biome", emoji:"🍄", color:"#8a7a8a", name:"Mushroom Fields", hp:null, hearts:null, danger:"None — no hostile mobs spawn", where:"Islands and rare coastal patches, ringed by ocean", drops:"Mycelium · giant mushrooms · mooshrooms and their stew", blurb:"The safest ground in the game. Nothing hostile can spawn on mycelium — not at night, not ever — so the mushroom island is a sanctuary with red cows in it.", tip:"A base here needs no walls and no lighting grid. Bring your own wood and crops: the island grows mushrooms and little else.", bed:"Same sanctuary on Bedrock — no hostile spawns on the Switch either. Mooshrooms, mycelium and giant mushrooms behave identically in both editions."},
+ {id:"mending", type:"enchant", typeLabel:"Enchantment", emoji:"📖", color:"#b8860b", name:"Mending", hp:null, hearts:null, danger:"None — treasure enchantment only", where:"Fishing loot, raid drops, End city and library loot — and librarian villagers", drops:"Repairs the equipped item with XP as you earn it", blurb:"The best enchantment in the game. While you wear or hold a Mending item, experience orbs mend it instead of feeding your level bar — a good tool never wears out.", tip:"A librarian villager is the reliable route: break and replace his lectern until his first trade is the Mending book, then trade before he locks it in.", bed:"Same on Bedrock — librarians sell it on the Switch too, and it never appears on an enchanting table in either edition. It conflicts with Infinity on bows in both."}
 ];
 
-var WEEK=[
- {date:"2027-01-04",day:"Monday",dateLabel:"Mon 4 Jan",theme:"Monday Mobs",entry:"creeper",color:"#5da233",imgTitle:"The Creeper",imgSub:"Monday Mobs · 20 HP · Silent until the hiss",
-  post:"MONDAY MOBS — The Creeper 💥\n\n20 HP. Silent until the hiss. 1.5 seconds to move.\nShield up, back away. Cats keep them off your builds.\nSame on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
- {date:"2027-01-05",day:"Tuesday",dateLabel:"Tue 5 Jan",theme:"Tuesday Biome",entry:"lush",color:"#3e7a1f",imgTitle:"Lush Caves",imgSub:"Tuesday Biome · Glow berries, moss, axolotls",
-  post:"TUESDAY BIOME — Lush Caves 🌿\n\nUnder an azalea tree, lit by glow berries.\nClay, moss, spore blossoms and axolotls — same on Java & Bedrock (Switch).\n\nGlow berries are food and light in one.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
- {date:"2027-01-06",day:"Wednesday",dateLabel:"Wed 6 Jan",theme:"Wednesday Workbench",entry:"anvil",color:"#6b6b6b",imgTitle:"Anvil",imgSub:"Wednesday Workbench · Repairs, renames, combines",
-  post:"WEDNESDAY WORKBENCH — Anvil ⚒️\n\n3 iron blocks + 4 ingots. Repairs, renames and combines — for XP.\nCosts climb with every repair.\n\nBedrock note: big merges Java calls Too Expensive can still go through.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
- {date:"2027-01-07",day:"Thursday",dateLabel:"Thu 7 Jan",theme:"Thursday Treasure",entry:"monument",color:"#4a8a8a",imgTitle:"Ocean Monument",imgSub:"Thursday Treasure · 3 Elder Guardians · 8 gold blocks",
-  post:"THURSDAY TREASURE — Ocean Monument 🐚\n\nDeep Ocean, on Java & Bedrock. 3 Elder Guardians, Mining Fatigue III, and 8 gold blocks inside.\n\nKill the Elders first. The fatigue lifts when the last one falls.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
- {date:"2027-01-08",day:"Friday",dateLabel:"Fri 8 Jan",theme:"Friday Farms",entry:"canefarm",color:"#7ec850",imgTitle:"Sugar Cane Farm",imgSub:"Friday Farms · Observer + piston, both editions",
-  post:"FRIDAY FARMS — Sugar Cane Farm 🎋\n\nCane beside water grows to 3. Observer sees it, piston knocks the top 2 into a hopper.\nSame build on Java & Bedrock.\n\nBedrock bonus: bone meal grows cane instantly.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
- {date:"2027-01-09",day:"Saturday",dateLabel:"Sat 9 Jan",theme:"Saturday Seed",entry:null,color:"#3e7a1f",imgTitle:"Seed: 20270109",imgSub:"Saturday Seed · Java & Bedrock · 20270109",
-  post:"SATURDAY SEED 🌱\n\nSeed: 20270109\n\nJava & Bedrock (Switch): same number, different layout. Spawn is near 0, 0 in both — structures sit elsewhere on Bedrock.\n\nOn Switch: Show Coordinates on, explore from spawn.\n\n→ robertmcatee.net/dailyoverworld\n#MinecraftSeeds"},
- {date:"2027-01-10",day:"Sunday",dateLabel:"Sun 10 Jan",theme:"Sunday Survival",entry:null,color:"#2f5f8a",imgTitle:"Never Dig Straight Down",imgSub:"Sunday Survival · The 2×1 stair rule",
-  post:"SUNDAY SURVIVAL ☀️\n\nNever dig straight down. And never straight up.\nDig a 2×1 stair instead — you see the lava, gravel or cave before it sees you.\nWorks on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"}
+var CARDS=[
+ {date:"2026-12-26",day:"Saturday",dateLabel:"Sat 26 Dec",theme:"Saturday Seed",entry:null,color:"#3e7a1f",imgTitle:"Seed: -4128903177459021187",imgSub:"Saturday Seed · Cherry Grove spawn · Java coordinates",post:"SATURDAY SEED 🌱\n\nCherry Grove at spawn.\nSeed: -4128903177459021187 (Java — coordinates on the page).\nBedrock: same seed, different layout — Show Coordinates on, explore from spawn.\n\n→ robertmcatee.net/dailyoverworld\n#MinecraftSeeds"},
+ {date:"2026-12-28",day:"Monday",dateLabel:"Mon 28 Dec",theme:"Monday Mobs",entry:"warden",color:"#1d3557",imgTitle:"The Warden",imgSub:"Monday Mobs · 500 HP · Blind",post:"MONDAY MOBS — The Warden 👁️\n500 HP. Blind. Hunts by vibration and smell.\nYou are not meant to fight it — be quiet near it.\nSneak. Wool blocks vibrations. Three shrieks warn. The fourth summons.\nSame on Java & Bedrock.\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2026-12-29",day:"Tuesday",dateLabel:"Tue 29 Dec",theme:"Tuesday Biome",entry:"mushroom",color:"#8a7a8a",imgTitle:"Mushroom Fields",imgSub:"Tuesday Biome · The sanctuary biome",post:"TUESDAY BIOME — Mushroom Fields 🍄\n\nNo hostile mobs spawn here.\nBring shears for mooshrooms and a silk-touch pick for mycelium.\n\nMooshrooms give mushroom stew when you milk them with a bowl — a mobile food source.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2026-12-30",day:"Wednesday",dateLabel:"Wed 30 Dec",theme:"Wednesday Workbench",entry:"shulkerbox",color:"#7a4a8a",imgTitle:"Shulker Boxes",imgSub:"Wednesday Workbench · A chest you carry full",post:"WEDNESDAY WORKBENCH — Shulker Boxes 🟪\n\nA chest you can break and carry without spilling it. 27 stacks, anywhere.\nTwo shulker shells + one chest. Shells come only from End cities.\nSame on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2026-12-31",day:"Thursday",dateLabel:"Thu 31 Dec",theme:"Thursday Treasure",entry:"mending",color:"#b8860b",imgTitle:"Mending",imgSub:"Thursday Treasure · The best enchantment in the game",post:"THURSDAY TREASURE — Mending 📖\n\nYour XP repairs the tool in your hand instead of feeding the level bar.\nFishing, loot chests, raids — or a librarian villager who sells the book.\nNever found on an enchanting table.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-01",day:"Friday",dateLabel:"Fri 1 Jan",theme:"Friday Farms",entry:"ironfarm",color:"#5a6b7a",imgTitle:"Iron Farm",imgSub:"Friday Farms · Both editions, two different machines",post:"FRIDAY FARMS — Iron Farm ⚙️\n\nJava: 3 villagers + 1 zombie they can see but never reach = ~250–400 iron/hr.\nBedrock: 10 villagers, 20 beds, no zombie at all.\n\nPlans for both → robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-02",day:"Saturday",dateLabel:"Sat 2 Jan",theme:"Saturday Seed",entry:null,color:"#3e7a1f",imgTitle:"Seed: -4128903177459021187",imgSub:"Saturday Seed · Cherry Grove spawn · Java coordinates",post:"SATURDAY SEED 🌱\n\nCherry Grove at spawn.\nSeed: -4128903177459021187 (Java — coordinates on the page).\nBedrock: same seed, different layout — Show Coordinates on, explore from spawn.\n\n→ robertmcatee.net/dailyoverworld\n#MinecraftSeeds"},
+ {date:"2027-01-03",day:"Sunday",dateLabel:"Sun 3 Jan",theme:"Sunday Survival",entry:null,color:"#2f5f8a",imgTitle:"The First Night",imgSub:"Sunday Survival · Shelter before dark",post:"SUNDAY SURVIVAL — The First Night 🛏️\n\nPunch wood, make a crafting table and a pick, dig into a hillside before dark.\nTorches from charcoal if no coal shows. A bed ends the night — and sets your spawn.\nSame on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-04",day:"Monday",dateLabel:"Mon 4 Jan",theme:"Monday Mobs",entry:"creeper",color:"#5da233",imgTitle:"The Creeper",imgSub:"Monday Mobs · 20 HP · Silent until the hiss",post:"MONDAY MOBS — The Creeper 💥\n\n20 HP. Silent until the hiss. 1.5 seconds to move.\nShield up, back away. Cats keep them off your builds.\nSame on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-05",day:"Tuesday",dateLabel:"Tue 5 Jan",theme:"Tuesday Biome",entry:"lush",color:"#3e7a1f",imgTitle:"Lush Caves",imgSub:"Tuesday Biome · Glow berries, moss, axolotls",post:"TUESDAY BIOME — Lush Caves 🌿\n\nUnder an azalea tree, lit by glow berries.\nClay, moss, spore blossoms and axolotls — same on Java & Bedrock (Switch).\n\nGlow berries are food and light in one.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-06",day:"Wednesday",dateLabel:"Wed 6 Jan",theme:"Wednesday Workbench",entry:"anvil",color:"#6b6b6b",imgTitle:"Anvil",imgSub:"Wednesday Workbench · Repairs, renames, combines",post:"WEDNESDAY WORKBENCH — Anvil ⚒️\n\n3 iron blocks + 4 ingots. Repairs, renames and combines — for XP.\nCosts climb with every repair.\n\nBedrock note: big merges Java calls Too Expensive can still go through.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-07",day:"Thursday",dateLabel:"Thu 7 Jan",theme:"Thursday Treasure",entry:"monument",color:"#4a8a8a",imgTitle:"Ocean Monument",imgSub:"Thursday Treasure · 3 Elder Guardians · 8 gold blocks",post:"THURSDAY TREASURE — Ocean Monument 🐚\n\nDeep Ocean, on Java & Bedrock. 3 Elder Guardians, Mining Fatigue III, and 8 gold blocks inside.\n\nKill the Elders first. The fatigue lifts when the last one falls.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-08",day:"Friday",dateLabel:"Fri 8 Jan",theme:"Friday Farms",entry:"canefarm",color:"#7ec850",imgTitle:"Sugar Cane Farm",imgSub:"Friday Farms · Observer + piston, both editions",post:"FRIDAY FARMS — Sugar Cane Farm 🎋\n\nCane beside water grows to 3. Observer sees it, piston knocks the top 2 into a hopper.\nSame build on Java & Bedrock.\n\nBedrock bonus: bone meal grows cane instantly.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"},
+ {date:"2027-01-09",day:"Saturday",dateLabel:"Sat 9 Jan",theme:"Saturday Seed",entry:null,color:"#3e7a1f",imgTitle:"Seed: 20270109",imgSub:"Saturday Seed · Java & Bedrock · 20270109",post:"SATURDAY SEED 🌱\n\nSeed: 20270109\n\nJava & Bedrock (Switch): same number, different layout. Spawn is near 0, 0 in both — structures sit elsewhere on Bedrock.\n\nOn Switch: Show Coordinates on, explore from spawn.\n\n→ robertmcatee.net/dailyoverworld\n#MinecraftSeeds"},
+ {date:"2027-01-10",day:"Sunday",dateLabel:"Sun 10 Jan",theme:"Sunday Survival",entry:null,color:"#2f5f8a",imgTitle:"Never Dig Straight Down",imgSub:"Sunday Survival · The 2×1 stair rule",post:"SUNDAY SURVIVAL ☀️\n\nNever dig straight down. And never straight up.\nDig a 2×1 stair instead — you see the lava, gravel or cave before it sees you.\nWorks on Java & Bedrock.\n\n→ robertmcatee.net/dailyoverworld\n#Minecraft"}
 ];
 
-/* ---------- rhythm strip ---------- */
+/* ---------- rhythm strip: the Mon-Sun week containing today ---------- */
 var rhythmEl=document.getElementById('rhythm');
-WEEK.forEach(function(w,i){
+var monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+var sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);
+var weekCards=CARDS.filter(function(w){return w.date>=datestr(monday)&&w.date<=datestr(sunday)});
+weekCards.forEach(function(w){
   var a=document.createElement('a'); a.href="#today";
-  if(i===[6,0,1,2,3,4,5][(new Date()).getDay()]) a.className="today";
-  a.innerHTML="<span>"+w.day.slice(0,3)+" · "+w.dateLabel.split(' ').slice(1).join(' ')+"</span><strong>"+w.theme.split(' ').slice(1).join(' ')+"</strong><small>"+w.theme.split(' ')[0]+"</small>";
+  if(w.date===todayStr) a.className="today";
+  a.innerHTML="<span>"+w.day.slice(0,3)+" \u00b7 "+w.dateLabel.split(' ').slice(1).join(' ')+"</span><strong>"+w.theme.split(' ').slice(1).join(' ')+"</strong><small>"+w.imgTitle+"</small>";
   rhythmEl.appendChild(a);
 });
 
-/* ---------- today's card (by real weekday) ---------- */
+/* ---------- today's card (by exact date) ---------- */
 function entryById(id){return ENTRIES.filter(function(e){return e.id===id})[0]}
 var now=new Date();
-var dow=now.getDay(); // 0 Sun..6 Sat
-var idxMap={1:0,2:1,3:2,4:3,5:4,6:5,0:6};
-var todayPost=WEEK[idxMap[dow]];
-// Today's card is the weekday's own entry from WEEK.
+function datestr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var todayStr=datestr(now);
+var todayPost=null, todayKind="Today";
+for(var ci=0;ci<CARDS.length;ci++){ if(CARDS[ci].date===todayStr){ todayPost=CARDS[ci]; break; } }
+if(!todayPost){ for(var cj=0;cj<CARDS.length;cj++){ if(CARDS[cj].date>todayStr){ todayPost=CARDS[cj]; todayKind="Next card"; break; } } }
+if(!todayPost){ todayPost=CARDS[CARDS.length-1]; todayKind="Latest card"; }
 var todayHtml="";
 if(todayPost.entry){
   var e=entryById(todayPost.entry);
-  todayHtml='<div class="today-top"><span class="label">Today · '+todayPost.theme+'</span><span class="label">'+todayPost.dateLabel+' pattern</span></div><div class="today-body">'+(e.img?'<img class="cardimg" src="'+e.img+'" alt="'+e.name+'" style="width:100%;max-height:300px;object-fit:cover;margin:0 0 14px">':'')+'<h3>'+e.name+'</h3><p>'+e.blurb+'</p><div class="factgrid"><div class="fact"><span>Where</span><strong>'+e.where+'</strong></div><div class="fact"><span>Danger</span><strong>'+e.danger+'</strong></div>'+(e.hp?'<div class="fact"><span>Health</span><strong>'+e.hp+' HP <span class="hearts">'+e.hearts+'</span></strong></div>':'')+'<div class="fact"><span>Drops / Gives</span><strong>'+e.drops+'</strong></div></div><p class="tip" style="margin-top:14px"><b>Daily tip —</b> '+e.tip+'</p></div>';
+  todayHtml='<div class="today-top"><span class="label">'+todayKind+' \u00b7 '+todayPost.theme+'</span><span class="label">'+todayPost.dateLabel+'</span></div><div class="today-body">'+(e.img?'<img class="cardimg" src="'+e.img+'" alt="'+e.name+'" style="width:100%;max-height:300px;object-fit:cover;margin:0 0 14px">':'')+'<h3>'+e.name+'</h3><p>'+e.blurb+'</p><div class="factgrid"><div class="fact"><span>Where</span><strong>'+e.where+'</strong></div><div class="fact"><span>Danger</span><strong>'+e.danger+'</strong></div>'+(e.hp?'<div class="fact"><span>Health</span><strong>'+e.hp+' HP <span class="hearts">'+e.hearts+'</span></strong></div>':'')+'<div class="fact"><span>Drops / Gives</span><strong>'+e.drops+'</strong></div></div><p class="tip" style="margin-top:14px"><b>Daily tip \u2014</b> '+e.tip+'</p></div>';
 }else{
   var bodyLines=todayPost.post.split('\n').filter(function(l,i){return i>0 && l && l.indexOf('\u2192')!==0 && l.charAt(0)!=='#'});
-  todayHtml='<div class="today-top"><span class="label">Today \u00b7 '+todayPost.theme+'</span><span class="label">'+todayPost.dateLabel+'</span></div><div class="today-body"><h3>'+todayPost.imgTitle+'</h3><p style="color:var(--muted)">'+todayPost.imgSub+'</p>'+bodyLines.map(function(l){return '<p>'+l+'</p>'}).join('')+'</div>';
+  todayHtml='<div class="today-top"><span class="label">'+todayKind+' \u00b7 '+todayPost.theme+'</span><span class="label">'+todayPost.dateLabel+'</span></div><div class="today-body"><h3>'+todayPost.imgTitle+'</h3><p style="color:var(--muted)">'+todayPost.imgSub+'</p>'+bodyLines.map(function(l){return '<p>'+l+'</p>'}).join('')+'</div>';
 }
 document.getElementById('todayCard').innerHTML=todayHtml;
 document.getElementById('dateline').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -285,6 +297,17 @@ function calc(from){
 ['owX','owZ'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){calc('ow')})});
 ['nX','nZ'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){calc('n')})});
 calc('ow');
+
+
+/* ---------- archive: every past card by date ---------- */
+var archEl=document.getElementById('archiveList');
+CARDS.filter(function(w){return w.date<todayStr}).slice().reverse().forEach(function(w){
+  var row=document.createElement('p');
+  row.style.cssText="margin:0 0 8px;padding:10px 14px;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px";
+  var title=w.post.split('\n')[0];
+  row.innerHTML="<strong>"+w.dateLabel+"</strong> \u00b7 "+title+(w.entry?' \u00b7 <a href="#compendium">in the Compendium \u2192</a>':'');
+  archEl.appendChild(row);
+});
 
 /* ---------- compendium ---------- */
 var curFilter='all';
