@@ -138,7 +138,7 @@
   <div class="controls">
     <input type="search" id="search" placeholder="Search — try “warden”, “gunpowder”, “lush caves”…" aria-label="Search the compendium"/>
     <div class="filters" id="filters">
-      <button class="active" data-f="all">All</button><button data-f="mob">Mobs</button><button data-f="biome">Biomes</button><button data-f="block">Workbench</button><button data-f="structure">Structures</button><button data-f="farm">Farms</button><button data-f="gear">Gear</button>
+      <button class="active" data-f="all">All</button><button data-f="mob">Mobs</button><button data-f="biome">Biomes</button><button data-f="block">Workbench</button><button data-f="structure">Structures</button><button data-f="farm">Farms</button><button data-f="gear">Gear</button><button data-f="enchant">Enchantments</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -243,12 +243,14 @@ var CARDS=[
 
 /* ---------- rhythm strip: the Mon-Sun week containing today ---------- */
 var rhythmEl=document.getElementById('rhythm');
-var monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+var rnow=new Date();
+function rds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var monday=new Date(rnow.getFullYear(),rnow.getMonth(),rnow.getDate()-((rnow.getDay()+6)%7));
 var sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);
-var weekCards=CARDS.filter(function(w){return w.date>=datestr(monday)&&w.date<=datestr(sunday)});
+var weekCards=CARDS.filter(function(w){return w.date>=rds(monday)&&w.date<=rds(sunday)});
 weekCards.forEach(function(w){
   var a=document.createElement('a'); a.href="#today";
-  if(w.date===todayStr) a.className="today";
+  if(w.date===rds(rnow)) a.className="today";
   a.innerHTML="<span>"+w.day.slice(0,3)+" \u00b7 "+w.dateLabel.split(' ').slice(1).join(' ')+"</span><strong>"+w.theme.split(' ').slice(1).join(' ')+"</strong><small>"+w.imgTitle+"</small>";
   rhythmEl.appendChild(a);
 });
